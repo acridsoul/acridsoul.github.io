@@ -17,7 +17,7 @@ export const DATA = {
   summary:
     "I am an Information Technology graduate building my career in cybersecurity. My experience spans ethical hacking labs, endpoint security, user and network support, and practical software development. I have also worked on single sign-on with role-based access control. I bring a hands-on approach to security and a strong foundation in the IT systems that security teams protect.",
   avatarUrl: "/laptop-guy.png",
-  ogImage: "/og_image.png",
+  ogImage: "/laptop-guy.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
     work: { order: 2, enabled: true, heading: "Experience", presentLabel: "Present" },
@@ -98,7 +98,7 @@ export const DATA = {
       badges: ["Industrial Attachment", "IT & Security"],
       location: "Nairobi, Kenya",
       title: "Software Developer / IT Support Attache",
-      logoUrl: "",
+      logoUrl: "/experience-logos/kbc-logo.jpg",
       start: "January 2026",
       end: "April 2026",
       description:
@@ -110,7 +110,7 @@ export const DATA = {
       badges: ["Cisco Ethical Hacker", "Distinction"],
       location: "Kenya",
       title: "Cybersecurity Trainee",
-      logoUrl: "",
+      logoUrl: "/experience-logos/cybershujaa-logos.png",
       start: "June 2025",
       end: "August 2025",
       description:
@@ -122,7 +122,7 @@ export const DATA = {
       badges: ["Python", "Django"],
       location: "Remote",
       title: "Python Developer Trainee",
-      logoUrl: "",
+      logoUrl: "/experience-logos/codveda-logo.jpg",
       start: "November 2025",
       end: "January 2026",
       description:
@@ -134,7 +134,7 @@ export const DATA = {
       badges: ["IT Operations", "Web Development"],
       location: "Gatuanyaga, Kenya",
       title: "IT Specialist and Software Developer",
-      logoUrl: "",
+      logoUrl: "/experience-logos/church-logo.png",
       start: "December 2022",
       end: undefined,
       description:
@@ -146,7 +146,7 @@ export const DATA = {
       school: "Mount Kenya University",
       href: "https://www.mku.ac.ke/",
       degree: "Bachelor of Science in Information Technology",
-      logoUrl: "",
+      logoUrl: "/experience-logos/mku-logo.jpg",
       start: "2021",
       end: "August 2026",
     },

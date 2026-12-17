@@ -131,11 +131,27 @@ export default function HomePage() {
     .filter(([, s]) => s.enabled)
     .sort(([, a], [, b]) => a.order - b.order)
     .map(([key]) => key);
+  const renderSections = (keys: string[]) =>
+    keys.map((key) => (
+      <React.Fragment key={key}>{sectionComponents[key]}</React.Fragment>
+    ));
+
+  const leftSections = orderedSections.filter((key) => key === "about");
+  const rightSections = orderedSections.filter(
+    (key) => key === "work" || key === "education"
+  );
+  const skillSections = orderedSections.filter((key) => key === "skills");
+  const projectSections = orderedSections.filter((key) => key === "projects");
+  const contactSections = orderedSections.filter((key) => key === "contact");
+  const finalSections = orderedSections.filter(
+    (key) => !["about", "work", "education", "skills", "projects", "contact"].includes(key)
+  );
 
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
+      <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-x-16">
+        <div className="flex flex-col gap-14">
+          <section id="hero">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
             <div className="gap-2 flex flex-col order-2 md:order-1">
               <BlurFadeText
@@ -157,13 +173,51 @@ export default function HomePage() {
               </Avatar>
             </BlurFade>
           </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3" aria-label="Find me online">
+            <span className="text-sm font-medium text-muted-foreground">Find me:</span>
+            {(["GitHub", "LinkedIn", "email"] as const).map((key) => {
+              const social = DATA.contact.social[key];
+              const Icon = social.icon;
+              const label = key === "email" ? "Email" : social.name;
+              const external = social.url.startsWith("http");
+
+              return (
+                <a
+                  key={key}
+                  href={social.url}
+                  aria-label={label}
+                  title={label}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                  <span>{label}</span>
+                </a>
+              );
+            })}
+          </div>
+          </section>
+          {renderSections(leftSections)}
         </div>
-      </section>
-      {orderedSections.map((key) => (
-        <React.Fragment key={key}>
-          {sectionComponents[key]}
-        </React.Fragment>
-      ))}
+        <div className="flex flex-col gap-14">{renderSections(rightSections)}</div>
+        {(skillSections.length > 0 || projectSections.length > 0 || contactSections.length > 0 || finalSections.length > 0) && (
+          <div className="flex flex-col gap-14 lg:col-span-2">
+            {(skillSections.length > 0 || projectSections.length > 0 || contactSections.length > 0) && (
+              <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-x-16">
+                <div className="flex flex-col gap-14">
+                  {renderSections(skillSections)}
+                  {renderSections(contactSections)}
+                </div>
+                <div className="flex flex-col gap-14">
+                  {renderSections(projectSections)}
+                </div>
+              </div>
+            )}
+            {renderSections(finalSections)}
+          </div>
+        )}
+      </div>
     </main>
   );
 }

@@ -16,7 +16,7 @@ export const DATA = {
     "Cybersecurity-focused IT graduate with hands-on experience in ethical hacking, security operations, and building reliable digital systems.",
   summary:
     "I am an Information Technology graduate building my career in cybersecurity. My experience spans ethical hacking labs, endpoint security, user and network support, and practical software development. I have also worked on single sign-on with role-based access control. I bring a hands-on approach to security and a strong foundation in the IT systems that security teams protect.",
-  avatarUrl: "/picofme.png",
+  avatarUrl: "/laptop-guy.png",
   ogImage: "/og_image.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
